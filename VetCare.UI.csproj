@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ApplicationIcon>vetcare.ico</ApplicationIcon>
+    <Version>1.2.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>VetCareManager</Product>
+    <Company>Equipo D</Company>
+    <!-- Sólo se publican los recursos de los idiomas que soporta la aplicación. -->
+    <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+    <StartupObject>VetCare.UI.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VetCare.Domain\VetCare.Domain.csproj" />
+    <ProjectReference Include="..\VetCare.Services\VetCare.Services.csproj" />
+    <ProjectReference Include="..\VetCare.Data\VetCare.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\appsettings.json" Link="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
