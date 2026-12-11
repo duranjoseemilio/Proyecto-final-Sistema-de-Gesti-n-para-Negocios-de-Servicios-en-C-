@@ -1,0 +1,10 @@
+Codigo,Nombre,Categoria,Precio,Tipo,Activo
+SERV-001,Consulta general,Consulta,450.00,Estandar,1
+SERV-002,"Consulta de urgencia, con triage",Consulta,750.00,Express,1
+SERV-006,"Vacunación, línea completa",Vacunas,"1,299.50",Estandar,1
+INSU-004,Gasa estéril,Insumos,89.90,Estandar,1
+,Nombre sin código,Insumos,10.00,Estandar,1
+INSU-005,Precio inválido,Insumos,abc,Estandar,1
+SERV-001,Consulta general (precio actualizado),Consulta,499.00,Estandar,1
+INSU-004,Gasa estéril (duplicado en el archivo),Insumos,95.50,Estandar,1
+FILA-CORTA,Registro incompleto,Insumos
