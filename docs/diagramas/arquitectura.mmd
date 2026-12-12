@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph UI["VetCare.UI — Presentación (WinForms)"]
+        MF["MainForm / ImportPreviewForm<br/>eventos, captura y renderizado"]
+        UL["UiLocalizer"]
+    end
+    subgraph SV["VetCare.Services — Lógica de negocio y archivos"]
+        PE["PricingEngine"]
+        SC["ScheduleValidator"]
+        CSV["CsvCatalogService / CsvExportService"]
+        JS["JsonSettingsService"]
+        LO["LocalizationService"]
+        BV["BusinessValidator"]
+    end
+    subgraph DA["VetCare.Data — Acceso a datos (ADO.NET)"]
+        RP["Repositorios: Client, Pet, Catalog,<br/>Technician, Order"]
+        CF["SqlConnectionFactory"]
+    end
+    subgraph DO["VetCare.Domain — Modelos"]
+        MO["records, enums, AppSettings,<br/>ServiceCharge (jerarquía), OrderStatusRules"]
+    end
+    DB[("SQL Server<br/>VetCareDB")]
+    FS[["appsettings.json · archivos CSV"]]
+    TS["VetCare.Tests (MSTest)<br/>unitarias + integración"]
+
+    MF --> SV
+    MF --> DA
+    UL --> LO
+    SV --> DO
+    DA --> DO
+    RP --> CF --> DB
+    JS --> FS
+    CSV --> FS
+    TS -.-> SV
+    TS -.-> DA

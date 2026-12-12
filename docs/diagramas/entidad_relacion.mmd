@@ -1,0 +1,67 @@
+erDiagram
+    Clients ||--o{ Pets : "tiene"
+    Clients ||--o{ ServiceOrders : "solicita"
+    Pets ||--o{ ServiceOrders : "es atendida en"
+    Technicians ||--o{ ServiceOrders : "atiende"
+    ServiceOrders ||--|{ OrderDetails : "contiene"
+    CatalogItems ||--o{ OrderDetails : "se aplica en"
+
+    Clients {
+        int Id PK
+        nvarchar(120) Name
+        nvarchar(30) Phone
+        nvarchar(120) Email
+        nvarchar(250) Address
+        bit IsActive
+        datetime2 CreatedAt
+    }
+    Pets {
+        int Id PK
+        int ClientId FK
+        nvarchar(80) Name
+        nvarchar(40) Species
+        nvarchar(60) Breed
+        date BirthDate
+        bit IsActive
+    }
+    Technicians {
+        int Id PK
+        nvarchar(120) Name
+        nvarchar(80) Specialty
+        bit IsActive
+    }
+    CatalogItems {
+        int Id PK
+        nvarchar(40) Code UK
+        nvarchar(150) Name
+        nvarchar(60) Category
+        decimal Price "CHECK >= 0"
+        nvarchar(20) Kind
+        bit IsActive
+        datetime2 UpdatedAt
+    }
+    ServiceOrders {
+        int Id PK
+        nvarchar(30) Folio UK
+        int ClientId FK
+        int PetId FK
+        int TechnicianId FK
+        datetime2 ScheduledAt
+        datetime2 FinishedAt
+        nvarchar(20) Status "CHECK"
+        nvarchar(20) Urgency "CHECK"
+        nvarchar Diagnosis
+        decimal Subtotal
+        decimal Tax
+        decimal Total
+        bit IsMember
+    }
+    OrderDetails {
+        int Id PK
+        int OrderId FK "ON DELETE CASCADE"
+        int CatalogItemId FK
+        int Quantity "CHECK > 0"
+        decimal UnitPrice
+        decimal Discount
+        decimal Subtotal
+    }

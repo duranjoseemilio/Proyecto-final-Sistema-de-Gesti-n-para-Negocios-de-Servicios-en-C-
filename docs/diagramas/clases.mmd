@@ -1,0 +1,157 @@
+classDiagram
+    direction LR
+    class Client {
+        <<record>>
+        +int Id
+        +string Name
+        +string Phone
+        +string Email
+        +string Address
+        +bool IsActive
+    }
+    class Pet {
+        <<record>>
+        +int Id
+        +int ClientId
+        +string Name
+        +string Species
+        +string Breed
+        +DateOnly? BirthDate
+        +bool IsActive
+    }
+    class Technician {
+        <<record>>
+        +int Id
+        +string Name
+        +string Specialty
+    }
+    class CatalogItem {
+        <<record>>
+        +int Id
+        +string Code
+        +string Name
+        +decimal Price
+        +ServiceKind Kind
+        +bool IsActive
+    }
+    class ServiceOrder {
+        <<record>>
+        +string Folio
+        +DateTime ScheduledAt
+        +ServiceStatus Status
+        +OrderUrgency Urgency
+        +bool IsMember
+        +decimal Subtotal
+        +decimal Tax
+        +decimal Total
+    }
+    class OrderDetail {
+        <<record>>
+        +int Quantity
+        +decimal UnitPrice
+        +decimal Discount
+        +decimal Subtotal
+    }
+    class ScheduleSlot {
+        <<record>>
+        +int TechnicianId
+        +DateTime Start
+        +DateTime End
+        +int? OrderId
+    }
+    class AppSettings {
+        +string BusinessName
+        +decimal TaxRate
+        +string OpenTime
+        +string CloseTime
+        +int AppointmentDurationMinutes
+        +string Currency
+        +string Language
+        +string ConnectionString
+        +int AfterHoursSurchargePercent
+    }
+    class OrderStatusRules {
+        <<static>>
+        +CanTransition(from, to) bool
+        +CanReschedule(status) bool
+    }
+    class BusinessRuleException {
+        +string ResourceKey
+    }
+    class ScheduleConflictException
+    class CustomerContext {
+        <<record>>
+        +bool IsMember
+        +int TotalQuantity
+        +OrderUrgency Urgency
+        +bool IsAfterHours
+    }
+    class ServiceCharge {
+        <<abstract>>
+        +Calculate(context)* decimal
+        #ApplyGlobalRules(amount, context) decimal
+        #AppliesAfterHoursSurcharge bool
+    }
+    class StandardServiceCharge
+    class ExpressServiceCharge
+    class WarrantyServiceCharge
+    class PricingEngine {
+        +Calculate(lines, isMember, urgency, scheduledAt) OrderQuote
+        +IsAfterHours(date) bool
+        +MergeDuplicates(lines)$ List
+    }
+    class ScheduleValidator {
+        +FindConflicts(candidate, existing) List
+        +IsWithinBusinessHours(candidate, open, close) bool
+    }
+    class CsvCatalogService {
+        +Import(reader, existingCodes) CsvImportResult
+    }
+    class CsvExportService {
+        +ExportClosedOrders(orders, writer, currency) int
+        +ExportDailyCashReport(orders, date, writer, currency) int
+    }
+    class JsonSettingsService {
+        +Load(path) AppSettings
+        +Save(settings, path)
+    }
+    class LocalizationService {
+        +string Language
+        +T(key, args) string
+        +SetLanguage(language)
+        +event LanguageChanged
+    }
+    class IOrderRepository {
+        <<interface>>
+        +CreateAsync(order, duration) Task~int~
+        +UpdateStatusAsync(id, status, expected) Task~bool~
+        +RescheduleAsync(id, tech, start, duration) Task~bool~
+        +GetScheduleAsync(date, tech, duration) Task
+    }
+    class OrderRepository
+    class MainForm
+
+    Client "1" --> "*" Pet
+    ServiceOrder "*" --> "1" Client
+    ServiceOrder "*" --> "1" Pet
+    ServiceOrder "*" --> "1" Technician
+    ServiceOrder "1" *-- "*" OrderDetail
+    OrderDetail "*" --> "1" CatalogItem
+    ServiceCharge <|-- StandardServiceCharge
+    ServiceCharge <|-- ExpressServiceCharge
+    ServiceCharge <|-- WarrantyServiceCharge
+    BusinessRuleException <|-- ScheduleConflictException
+    ServiceCharge ..> CustomerContext
+    PricingEngine ..> ServiceCharge
+    PricingEngine --> AppSettings
+    ScheduleValidator ..> ScheduleSlot
+    JsonSettingsService ..> AppSettings
+    IOrderRepository <|.. OrderRepository
+    OrderRepository ..> OrderStatusRules
+    OrderRepository ..> ScheduleConflictException
+    MainForm --> IOrderRepository
+    MainForm --> PricingEngine
+    MainForm --> ScheduleValidator
+    MainForm --> CsvCatalogService
+    MainForm --> CsvExportService
+    MainForm --> LocalizationService
